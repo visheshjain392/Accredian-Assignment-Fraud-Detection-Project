@@ -1,78 +1,35 @@
-# Accredian-Assignment-Fraud-Detection-Project
-Financial Fraud Detection using Machine Learning on 6.3M transactions with data analysis, feature engineering, and business-driven fraud prevention insights.
+# Financial Transaction Fraud Analysis — Accredian Assignment
 
-## Dataset
-Due to GitHub file size limitations, the dataset is not included in this repository.
+An exploratory data-analysis and machine-learning learning project from a prior assignment. The committed notebook contains transaction analysis, balance-related features and code for a random-forest prototype. It does not report a completed held-out evaluation or demonstrate a deployed real-time fraud detector.
 
-You can download it here:
-[Download Dataset](https://drive.usercontent.google.com/download?id=1VNpyNkGxHdskfdTNRSjjyNa5qC9u0JyV&export=download&authuser=0)
+## Dataset and setup
 
-Please follow the steps below to set up the dataset correctly before running the notebook:
-Download the dataset from the link provided below.
-After downloading, create a folder named data inside the project directory.
-Place the downloaded fraud.csv file inside the data folder.
-Financial Fraud Detection Using Machine Learning
+The CSV is not included in this repository. The existing dataset reference is [Download Dataset](https://drive.usercontent.google.com/download?id=1VNpyNkGxHdskfdTNRSjjyNa5qC9u0JyV&export=download&authuser=0). Its exact provenance and redistribution permission have not been independently verified; use only an authorized copy.
 
-📌 Project Overview
+To run the notebook, place the authorized CSV at `data/fraud.csv` relative to the project directory, then open [`fraud_detection.ipynb`](fraud_detection.ipynb) in a compatible Jupyter environment. Libraries used or imported include Python, pandas, NumPy, Matplotlib, seaborn, scikit-learn and imbalanced-learn.
 
-This project focuses on detecting fraudulent financial transactions using machine learning techniques. The goal is to analyze transaction behavior and build a predictive model that helps financial institutions identify fraud proactively.
+## Exploratory work
 
-📊 Dataset Information
-Total Records: 6,362,620 transactions
-Time Simulation: 30 days (744 hours)
-Transaction Types: CASH-IN, CASH-OUT, DEBIT, PAYMENT, TRANSFER
-Target Variable: isFraud
+- Inspect the saved data shape and target distribution.
+- Explore transaction categories, amounts, missing values and balance-related relationships.
+- Create origin and destination balance-difference features.
+- Encode transaction types and define a random 80/20 record split.
+- Include code for a random-forest classifier and feature-importance inspection.
 
-🎯 Business Objective
-To build a fraud detection system that:
-Identifies suspicious transactions
-Reduces financial loss
-Supports real-time decision-making
+These are exploratory steps, not validated fraud rules or causal findings. The committed notebook does not show a successfully executed random-forest fit, logistic-regression baseline or held-out metric results. SMOTE is imported but has not been applied.
 
-🧹 Data Preprocessing
-Handled missing values
-Removed unnecessary ID columns
-Performed outlier analysis
-Checked multicollinearity
-Feature engineering using balance differences
+## Why accuracy alone can mislead
 
-📈 Exploratory Data Analysis
-Key findings:
-Fraud mainly occurs in TRANSFER and CASH_OUT transactions.
-Fraud transactions often involve large amounts.
-Fraudsters attempt to empty customer accounts quickly.
+The notebook's saved outputs show 6,362,620 rows, including 6,354,407 negatives and 8,213 positives. An illustrative rule that predicted every row as negative would therefore have approximately **99.87% accuracy but 0% positive recall**. This calculation is based on saved counts, not a trained-model score or an independent rerun of the data.
 
-🤖 Model Development
-Models Used:
-Logistic Regression (baseline)
-Random Forest Classifier
-Evaluation Metrics:
-Precision
-Recall
-F1 Score
-ROC-AUC
+## Evaluation limitations and next steps
 
-🔍 Key Fraud Indicators
-High transaction amount
-Sudden balance reduction
-Transfer transactions
-Cash-out behavior
+Before relying on a model, establish dataset provenance and the information available at the intended prediction time. The current random record split does not establish future-period performance; post-transaction balances may be unavailable at a pre-transaction decision point. Use an appropriate time-ordered or otherwise leakage-safe split, fit preprocessing only on training data, and compare against explicit baselines with precision, recall, average precision, confusion matrix and other appropriate metrics. Document the test set, threshold and dependencies.
 
-🛡️ Business Recommendations
-Real-time fraud monitoring system
-Multi-factor authentication for risky transactions
-Transaction limit alerts
-Behavior-based anomaly detection
+See scikit-learn's [time-series validation guidance](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) and [average precision documentation](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
 
-📊 Success Measurement
-Reduction in fraud loss
-Improved detection rate
-Lower false positives
-Faster fraud detection time
+No actual fraud prevention, reduced financial loss, client result, or production readiness is established by this assignment.
 
-🛠️ Tools & Technologies
-Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Jupyter Notebook
+## Author
 
-👤 Author
 Vishesh Jain
-MCA Student | Data Analytics & Data Science Enthusiast
